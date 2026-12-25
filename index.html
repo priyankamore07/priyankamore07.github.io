@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content=" Priyanka More - Computer Science graduate and Software Test Engineer. Explore my technical skills and projects.">
+    <title>Priyanka More | Professional Portfolio</title>
+
+    <style>
+        : root {
+            --navy: #10243c;
+            --blue: #245ead;
+            --light-blue: #eaf1fa;
+            --background: #f7f9fc;
+            --white: #ffffff;
+            --text: #24364b;
+            --muted: #53657a;
+            --border: #dce4ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--blue);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #d49b38;
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 14px 0;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        nav ul a {
+            color: #edf3fa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav ul a:hover {
+            color: #9bc7ff;
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #10243c, #1b4878);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.1;
+            margin: 16px 0;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            color: #c6dcf7;
+            font-size: clamp(18px, 3vw, 25px);
+            font-weight: 400;
+        }
+
+        .hero p {
+            max-width: 720px;
+            font-size: 18px;
+            margin: 24px 0;
+            color: #e0eaf6;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: white;
+            color: var(--navy);
+        }
+
+        .secondary {
+            color: white;
+            border-color: #91b3d7;
+        }
+
+        .primary:hover {
+            background: #dcecff;
+        }
+
+        .secondary:hover {
+            background: #ffffff18;
+        }
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 24px;
+            letter-spacing: -0.8px;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about p {
+            max-width: 850px;
+            margin-bottom: 16px;
+        }
+
+        .skills-grid,
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card,
+        .project-card,
+        .detail-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: 0 4px 16px #10243c05;
+        }
+
+        .skill-card h3,
+        .project-card h3,
+        .detail-card h3 {
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .skill-card p,
+        .project-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .projects {
+            background: var(--light-blue);
+        }
+
+        .projects-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border-top: 4px solid var(--blue);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px #10243c12;
+        }
+
+        .project-category {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 18px 0 24px;
+        }
+
+        .tags span {
+            background: var(--light-blue);
+            color: #274e80;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+
+        .project-link {
+            font-size: 14px;
+            font-weight: 650;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-card p {
+            margin-bottom: 12px;
+        }
+
+        .contact {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact p {
+            color: #d7e4f3;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact .buttons {
+            justify-content: center;
+        }
+
+        footer {
+            padding: 22px;
+            background: #0c1b2e;
+            color: #c1cddd;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            html {
+                scroll-padding-top: 125px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none! important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="container" aria-label="Main navigation">
+            <a href="#home" class="logo">Priyanka More</a>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container">
+
+                <h1>Priyanka More</h1>
+
+                <h2>Computer Science Graduate | Software Test Engineer</h2>
+
+                <p>
+                    Combining software quality assurance, analytical
+                    problem-solving, and computer science to develop
+                    reliable and data-driven technology solutions.
+                </p>
+
+                <div class="buttons">
+                    <a class="button primary" href="#projects">
+                        Explore My Projects
+                    </a>
+
+                    <a class="button secondary"
+                       href="https://github.com/priyankamore07"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub Profile
+                    </a>
+
+                    <a class="button secondary"
+                       href="https://www.linkedin.com/in/priyanka-more-b59156206/"
+                       target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+
+                <h2 class="section-title">About Me</h2>
+
+                <p>
+                    I am a Computer Science graduate from the
+                    University of Louisville with a professional
+                    background in software testing and quality assurance.
+                </p>
+
+                <p>
+                    My technical interests include software development,
+                    artificial intelligence, machine learning, data
+                    analytics, and algorithm optimization. Through my
+                    academic projects, I have applied these concepts
+                    to predictive modeling, recommendation systems,
+                    full-stack applications, and interactive simulations.
+                </p>
+
+                <p>
+                    Based in Louisville, Kentucky, I am open to full-time
+                    technology opportunities and willing to relocate
+                    within the United States.
+                </p>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+
+                <h2 class="section-title">Technical Skills</h2>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <h3>Programming</h3>
+                        <p>Python, C, C++, TypeScript, MATLAB</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Artificial Intelligence & ML</h3>
+                        <p>
+                            Scikit-learn, Classification, Regression,
+                            Recommendation Systems
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Data Analytics</h3>
+                        <p>
+                            Pandas, NumPy, Matplotlib,
+                            Data Preprocessing and Visualization
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Software Development</h3>
+                        <p>React, FastAPI, REST APIs, HTML, CSS</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Software Quality Assurance</h3>
+                        <p>
+                            Manual Testing, Black-Box Testing,
+                            White-Box Testing, Defect Tracking,
+                            Mobile Application Testing
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Development Tools</h3>
+                        <p>
+                            Git, GitHub, Jira, Jupyter Notebook,
+                            MATLAB App Designer
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="container">
+
+                <h2 class="section-title">Featured Projects</h2>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+                        <span class="project-category">
+                            Full-Stack Development & Machine Learning
+                        </span>
+
+                        <h3>Flight Price Prediction and Booking Optimization</h3>
+
+                        <p>
+                            A full-stack application that predicts flight
+                            prices using Random Forest Regression and
+                            compares Greedy Search and Simulated Annealing
+                            to identify optimal booking windows.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>React</span>
+                            <span>FastAPI</span>
+                            <span>Machine Learning</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/priyankamore07/Flight-Price-Prediction-and-Booking-Optimization"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project →
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <span class="project-category">
+                            Recommendation Systems
+                        </span>
+
+                        <h3>Restaurant Recommendation System</h3>
+
+                        <p>
+                            A session-based recommendation system
+                            analyzing 676 restaurants and 257 features.
+                            Evaluates similarity-based algorithms to
+                            generate personalized Top-K recommendations.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>NumPy</span>
+                            <span>Data Analytics</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/priyankamore07/Restaurant-Recommendation-System"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project →
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <span class="project-category">
+                            Artificial Intelligence
+                        </span>
+
+                        <h3>ZenoBot – AI-Powered Telegram Chatbot</h3>
+
+                        <p>
+                            An academic chatbot prototype that uses
+                            machine learning and interactive questionnaires
+                            to explore sleep disorder prediction.
+                            Designed for educational purposes, not
+                            medical diagnosis.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Scikit-learn</span>
+                            <span>Telegram API</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/priyankamore07/ZenoBot-AI-Powered-Telegram-Chatbot-for-Sleep-Disorder-Prediction"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project →
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <span class="project-category">
+                            Algorithms & Optimization
+                        </span>
+
+                        <h3>N-Queens Puzzle Optimization</h3>
+
+                        <p>
+                            An optimization application exploring Genetic
+                            Algorithms and Wisdom of Crowds to solve the
+                            N-Queens Puzzle, with interactive chessboard
+                            visualization and fitness analysis.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Genetic Algorithm</span>
+                            <span>Tkinter</span>
+                            <span>Matplotlib</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/priyankamore07/N-Queens-Puzzle-Genetic-Algorithm-and-Wisdom-of-Crowds"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project →
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <span class="project-category">
+                            Simulation & Modeling
+                        </span>
+
+                        <h3>Rumor Spread Simulation</h3>
+
+                        <p>
+                            An interactive MATLAB application that models
+                            information propagation through probabilistic
+                            simulation, participant grouping, and graphical
+                            analysis.
+                        </p>
+
+                        <div class="tags">
+                            <span>MATLAB</span>
+                            <span>App Designer</span>
+                            <span>Stochastic Simulation</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/priyankamore07/Rumor-Spread-Simulation-MATLAB-App-Designer"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project →
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="background">
+            <div class="container">
+
+                <h2 class="section-title">Education & Experience</h2>
+
+                <div class="details-grid">
+
+                    <article class="detail-card">
+                        <h3>Master of Science in Computer Science</h3>
+                        <p><strong>University of Louisville</strong></p>
+                        <p>Louisville, Kentucky | December 2026</p>
+                        <p>
+                            Academic focus on artificial intelligence,
+                            machine learning, algorithms, data analytics,
+                            software engineering, and optimization.
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <h3>Software Test Engineer</h3>
+                        <p><strong>Amdocs</strong></p>
+                        <p>
+                            Professional experience in application
+                            testing, defect documentation, mobile testing,
+                            cross-functional collaboration, and supporting
+                            software release readiness.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Let's Connect</h2>
+
+                <p>
+                    Open to opportunities in software engineering,
+                    quality assurance, artificial intelligence,
+                    machine learning, and data analytics.
+                </p>
+
+                <div class="buttons">
+
+                    <a class="button primary"
+                       href="https://www.linkedin.com/in/priyanka-more-b59156206/"
+                       target="_blank" rel="noopener noreferrer">
+                        Connect on LinkedIn
+                    </a>
+
+                    <a class=" button secondary"
+                       href="https://github.com/priyankamore07"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore GitHub
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Priyanka More
+    </footer>
+
+</body>
+</html>
